@@ -1,0 +1,2124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Government of Haryana - Application for Services on Driving Licence</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #eaf6fc;
+      color: #1f2937;
+      min-height: 100vh;
+    }
+
+    body.portal-mode {
+      display: flex;
+      justify-content: center;
+    }
+
+    body.admin-mode {
+      background-color: #f1f5f9;
+      color: #0f172a;
+      display: block;
+      padding-bottom: 50px;
+    }
+
+    /* ================= PUBLIC PORTAL STYLES ================= */
+    #portalWrapper {
+      width: 100%;
+      max-width: 480px;
+      background: #ffffff;
+      border-left: 3px solid #4cc3f7;
+      border-right: 3px solid #4cc3f7;
+      min-height: 100vh;
+      position: relative;
+      padding-bottom: 95px;
+      box-shadow: 0 0 18px rgba(0, 140, 210, 0.12);
+    }
+
+    .gov-header {
+      background: #00a2e8;
+      text-align: center;
+      padding: 8px 10px 6px;
+      user-select: none;
+    }
+
+    .gov-header h1 {
+      color: #1a237e;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .sub-header {
+      background: #0098dc;
+      border-top: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 10px 14px;
+    }
+
+    .sub-header h2 {
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .content {
+      padding: 18px 14px;
+    }
+
+    .qr-banner {
+      display: none;
+      background: #e0f2fe;
+      border: 1px solid #7dd3fc;
+      color: #0369a1;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+      color: #1f2937;
+      margin-bottom: 8px;
+    }
+
+    .required {
+      color: #dc2626;
+      margin-right: 3px;
+    }
+
+    .pill-input,
+    .pill-select {
+      width: 100%;
+      padding: 11px 16px;
+      font-size: 15px;
+      color: #111827;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 25px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pill-input:focus,
+    .pill-select:focus {
+      border-color: #0098dc;
+      box-shadow: 0 0 0 3px rgba(0, 152, 220, 0.15);
+    }
+
+    .pill-input[readonly] {
+      background: #f8fafc;
+      color: #334155;
+    }
+
+    /* Step 2: OTP & Captcha Verification Box */
+    .verify-step-box {
+      display: none;
+      border: 1.5px solid #7dd3fc;
+      background: #f8fcff;
+      border-radius: 10px;
+      padding: 16px 14px;
+      margin-top: 12px;
+      margin-bottom: 18px;
+    }
+
+    .otp-info-banner {
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #166534;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .demo-otp-alert {
+      display: none;
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .resend-row {
+      text-align: right;
+      margin-top: 6px;
+      font-size: 12.5px;
+    }
+
+    .btn-link {
+      background: none;
+      border: none;
+      color: #0284c7;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 12.5px;
+      text-decoration: underline;
+    }
+
+    .btn-link:disabled {
+      color: #94a3b8;
+      cursor: not-allowed;
+      text-decoration: none;
+    }
+
+    .captcha-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .captcha-code {
+      background: linear-gradient(135deg, #e0f2fe, #f8fafc);
+      border: 1.5px dashed #0284c7;
+      border-radius: 8px;
+      padding: 8px 18px;
+      font-family: "Courier New", monospace;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 5px;
+      color: #0f172a;
+      user-select: none;
+      text-decoration: line-through rgba(2, 132, 199, 0.25);
+    }
+
+    .btn-refresh {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 11px;
+      cursor: pointer;
+      font-size: 16px;
+      color: #0284c7;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-verify {
+      background: #0098dc;
+      color: #ffffff;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 22px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-verify:hover {
+      background: #007eb8;
+    }
+
+    .btn-verify:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .btn-reset {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      padding: 10px 18px;
+      border-radius: 22px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .loader {
+      display: none;
+      text-align: center;
+      padding: 12px;
+      color: #0284c7;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .error-msg {
+      display: none;
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .details-section {
+      display: none;
+    }
+
+    .section-box {
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+      padding: 16px 12px 14px;
+      margin-bottom: 22px;
+      background: #ffffff;
+    }
+
+    .section-legend {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #1f2937;
+      padding: 0 8px;
+      line-height: 1.4;
+    }
+
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+    }
+
+    .info-table tr {
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .info-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .info-table td {
+      padding: 11px 6px;
+      vertical-align: top;
+      font-size: 14.5px;
+      line-height: 1.4;
+    }
+
+    .info-table td.label-col {
+      width: 47%;
+      text-align: right;
+      padding-right: 14px;
+      color: #15803d;
+      font-weight: 600;
+    }
+
+    .info-table td.value-col {
+      width: 53%;
+      text-align: left;
+      color: #111827;
+      font-weight: 500;
+      text-transform: uppercase;
+      word-break: break-word;
+    }
+
+    .info-table td.value-col.normal-case {
+      text-transform: none;
+    }
+
+    .photo-wrap {
+      text-align: center;
+      margin: 18px 0 12px;
+    }
+
+    .holder-photo {
+      width: 118px;
+      height: 140px;
+      object-fit: cover;
+      border: 1px solid #cbd5e1;
+      background: #f3f4f6;
+      display: inline-block;
+    }
+
+    .endorsed-text {
+      text-align: center;
+      padding: 10px 0 4px;
+      color: #15803d;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.7;
+    }
+
+    .cov-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+    }
+
+    .cov-table th {
+      color: #15803d;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 10px 6px;
+      border-top: 1px solid #e5e7eb;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: center;
+    }
+
+    .cov-table td {
+      padding: 12px 6px;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: center;
+      font-size: 14.5px;
+      color: #111827;
+      font-weight: 500;
+    }
+
+    .cov-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .veh-icon {
+      width: 24px;
+      height: 18px;
+      display: inline-block;
+      vertical-align: middle;
+      fill: #1f2937;
+    }
+
+    .validity-block {
+      text-align: center;
+      padding: 8px 0 4px;
+    }
+
+    .validity-item {
+      margin-bottom: 14px;
+    }
+
+    .validity-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .validity-title {
+      color: #15803d;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .validity-dates {
+      font-size: 14.5px;
+      color: #111827;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .status-badge.expired {
+      background: #dc2626;
+    }
+
+    .confirm-section {
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    .confirm-msg {
+      margin-top: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: none;
+    }
+
+    /* Floating VANI Assistant */
+    .vani-widget {
+      position: fixed;
+      bottom: 16px;
+      right: max(14px, calc(50% - 226px));
+      display: flex;
+      align-items: flex-end;
+      z-index: 99;
+      cursor: pointer;
+    }
+
+    .vani-avatar {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #7dd3fc, #0284c7);
+      border: 3px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .vani-bubble {
+      position: absolute;
+      right: -6px;
+      bottom: 58px;
+      background: #e0f2fe;
+      border: 2px solid #38bdf8;
+      color: #0f172a;
+      border-radius: 50%;
+      width: 68px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.2;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+      padding: 4px;
+    }
+
+    .vani-popup {
+      display: none;
+      position: fixed;
+      bottom: 104px;
+      right: max(14px, calc(50% - 226px));
+      width: 260px;
+      background: #ffffff;
+      border: 1px solid #bae6fd;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+      z-index: 100;
+      overflow: hidden;
+    }
+
+    .vani-popup-header {
+      background: #0284c7;
+      color: #ffffff;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .vani-popup-body {
+      padding: 12px;
+      font-size: 13px;
+      color: #334155;
+      line-height: 1.5;
+    }
+
+    /* ================= ADMIN PANEL STYLES ================= */
+    #adminWrapper {
+      display: none;
+      width: 100%;
+    }
+
+    .topbar {
+      background: #0284c7;
+      color: #ffffff;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .topbar h1 { font-size: 18px; }
+
+    .mode-badge {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .mode-badge.cloud { background: #16a34a; }
+    .mode-badge.local { background: #d97706; }
+
+    .admin-container {
+      max-width: 960px;
+      margin: 20px auto;
+      padding: 0 14px;
+    }
+
+    .login-card {
+      max-width: 380px;
+      margin: 70px auto;
+      background: #ffffff;
+      padding: 26px;
+      border-radius: 12px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.1);
+      text-align: center;
+    }
+
+    .login-card h2 { margin-bottom: 8px; color: #0284c7; }
+    .login-card p { font-size: 13.5px; color: #64748b; margin-bottom: 18px; }
+
+    .card {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    .card h2 {
+      font-size: 16.5px;
+      color: #0284c7;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 5px;
+      text-align: left;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus { border-color: #0284c7; }
+
+    .photo-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+      padding: 12px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+    }
+
+    .photo-preview {
+      width: 82px;
+      height: 98px;
+      object-fit: cover;
+      border: 1px solid #94a3b8;
+      border-radius: 4px;
+      background: #e2e8f0;
+    }
+
+    .cov-row {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr 1fr auto;
+      gap: 8px;
+      margin-bottom: 8px;
+      align-items: center;
+    }
+
+    @media (max-width: 600px) {
+      .cov-row { grid-template-columns: 1fr 1fr; }
+    }
+
+    .btn {
+      border: none;
+      border-radius: 7px;
+      padding: 9px 15px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary { background: #0284c7; color: #ffffff; }
+    .btn-primary:hover { background: #0369a1; }
+    .btn-success { background: #16a34a; color: #ffffff; }
+    .btn-secondary { background: #e2e8f0; color: #1e293b; }
+    .btn-danger { background: #dc2626; color: #ffffff; }
+    .btn-sm { padding: 6px 10px; font-size: 12.5px; }
+
+    .btn-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .record-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .record-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .record-thumb {
+      width: 50px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .record-meta h4 { font-size: 15px; color: #0f172a; }
+    .record-meta p { font-size: 13px; color: #475569; margin-top: 2px; }
+
+    .record-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .status-toast {
+      display: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .status-toast.ok { background: #dcfce7; color: #166534; }
+    .status-toast.err { background: #fee2e2; color: #991b1b; }
+
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 22px;
+      max-width: 340px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .modal-box h3 { margin-bottom: 6px; color: #0284c7; }
+    .modal-box p { font-size: 12.5px; color: #475569; word-break: break-all; margin-bottom: 14px; }
+
+    #qrCanvasWrap {
+      display: flex;
+      justify-content: center;
+      margin: 12px 0 16px;
+    }
+  </style>
+</head>
+<body class="portal-mode">
+
+  <!-- ==================== PUBLIC PORTAL VIEW ==================== -->
+  <div id="portalWrapper">
+    <div class="gov-header" id="secretAdminTrigger">
+      <h1>GOVERNMENT OF HARYANA</h1>
+    </div>
+    <div class="sub-header">
+      <h2>Application for Services on Driving Licence</h2>
+    </div>
+
+    <div class="content">
+      <!-- QR Scan Info Banner -->
+      <div id="qrBanner" class="qr-banner">
+        QR Code detected — Click "Send OTP" to verify with registered mobile number.
+      </div>
+
+      <!-- STEP 1: DL No & DOB Preface -->
+      <div class="form-group">
+        <label class="form-label" for="dlInput">
+          <span class="required">*</span>Driving Licence Number
+        </label>
+        <input
+          type="text"
+          id="dlInput"
+          class="pill-input"
+          placeholder="e.g. HR95 20170000572"
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="dobInput">
+          <span class="required">*</span>Date of Birth
+        </label>
+        <input
+          type="text"
+          id="dobInput"
+          class="pill-input"
+          placeholder="DD-MM-YYYY"
+        />
+      </div>
+
+      <!-- Step 1 Buttons -->
+      <div id="step1Buttons" class="btn-row">
+        <button type="button" id="sendOtpBtn" class="btn-verify" onclick="initiateOtpStep()">Proceed &amp; Send OTP</button>
+        <button type="button" class="btn-reset" onclick="resetForm()">Reset</button>
+      </div>
+
+      <!-- Invisible reCAPTCHA mount for Firebase Phone Auth -->
+      <div id="recaptcha-container"></div>
+
+      <div id="loader" class="loader">Please wait...</div>
+      <div id="errorBox" class="error-msg"></div>
+
+      <!-- STEP 2: OTP + Captcha Verification -->
+      <div id="step2VerifyBox" class="verify-step-box">
+        <div id="otpSentBanner" class="otp-info-banner"></div>
+        <div id="demoOtpAlert" class="demo-otp-alert"></div>
+
+        <div class="form-group">
+          <label class="form-label" for="otpInput">
+            <span class="required">*</span>Enter 6-Digit OTP
+          </label>
+          <input
+            type="text"
+            id="otpInput"
+            class="pill-input"
+            maxlength="6"
+            inputmode="numeric"
+            placeholder="Enter OTP received on mobile"
+            autocomplete="one-time-code"
+          />
+          <div class="resend-row">
+            <button type="button" id="resendOtpBtn" class="btn-link" onclick="resendOtp()" disabled>
+              Resend OTP (30s)
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top: 14px;">
+          <label class="form-label" for="captchaInput">
+            <span class="required">*</span>Enter Captcha
+          </label>
+          <div class="captcha-row">
+            <div id="captchaText" class="captcha-code"></div>
+            <button type="button" class="btn-refresh" onclick="generateCaptcha()" title="Refresh Captcha">↻</button>
+          </div>
+          <input
+            type="text"
+            id="captchaInput"
+            class="pill-input"
+            placeholder="Enter Captcha Shown Above"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="btn-row" style="margin-bottom: 4px;">
+          <button type="button" id="finalVerifyBtn" class="btn-verify" onclick="verifyOtpAndCaptcha()">Verify &amp; Get DL Details</button>
+          <button type="button" class="btn-reset" onclick="resetForm()">Cancel</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Verified DL Details -->
+      <div id="detailsSection" class="details-section">
+        <fieldset class="section-box">
+          <legend class="section-legend">
+            Personal Details and Particulars of existing Licence (Learners or Permanent) of the DL Holder
+          </legend>
+
+          <table class="info-table">
+            <tr>
+              <td class="label-col">Name :</td>
+              <td class="value-col" id="dName"></td>
+            </tr>
+            <tr>
+              <td class="label-col">Father's Name :</td>
+              <td class="value-col" id="dFather"></td>
+            </tr>
+            <tr>
+              <td class="label-col">Date of Birth :</td>
+              <td class="value-col" id="dDob"></td>
+            </tr>
+            <tr>
+              <td class="label-col">Blood Group :</td>
+              <td class="value-col" id="dBlood"></td>
+            </tr>
+            <tr>
+              <td class="label-col">Category of the Driving Licence Holder :</td>
+              <td class="value-col normal-case" id="dCategory"></td>
+            </tr>
+            <tr>
+              <td class="label-col">Present Address:</td>
+              <td class="value-col" id="dAddr1"></td>
+            </tr>
+            <tr id="addrRow2">
+              <td class="label-col"></td>
+              <td class="value-col" id="dAddr2"></td>
+            </tr>
+            <tr id="addrRow3">
+              <td class="label-col"></td>
+              <td class="value-col" id="dAddr3"></td>
+            </tr>
+            <tr id="addrRow4">
+              <td class="label-col"></td>
+              <td class="value-col" id="dPin"></td>
+            </tr>
+          </table>
+
+          <div class="photo-wrap">
+            <img id="dPhoto" class="holder-photo" alt="DL Holder Photo" />
+          </div>
+        </fieldset>
+
+        <fieldset class="section-box">
+          <legend class="section-legend">DL Holder Last Endorsed Details :</legend>
+          <div class="endorsed-text">
+            <div id="dState"></div>
+            <div id="dRto"></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="section-box">
+          <legend class="section-legend">Class of Vehicles :</legend>
+          <table class="cov-table">
+            <thead>
+              <tr>
+                <th>COV Abbr.</th>
+                <th>Issue Date &amp; Issue Authority</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="covTableBody"></tbody>
+          </table>
+        </fieldset>
+
+        <fieldset class="section-box">
+          <legend class="section-legend">Validity Period</legend>
+          <div class="validity-block">
+            <div class="validity-item" id="ntBlock">
+              <div class="validity-title">Non - Transport :</div>
+              <div class="validity-dates" id="dNtValidity"></div>
+              <span class="status-badge" id="ntBadge"></span>
+            </div>
+            <div class="validity-item" id="trBlock">
+              <div class="validity-title">Transport :</div>
+              <div class="validity-dates" id="dTrValidity"></div>
+              <span class="status-badge" id="trBadge"></span>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="confirm-section">
+          <label class="form-label" for="confirmSelect">
+            <span class="required">*</span>Confirmed that the above Driving Licence details are mine:
+          </label>
+          <select id="confirmSelect" class="pill-select" onchange="handleConfirm()">
+            <option value="">Select</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>
+          <div id="confirmMsg" class="confirm-msg"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating VANI Assistant -->
+    <div class="vani-popup" id="vaniPopup">
+      <div class="vani-popup-header">
+        <span>VANI Assistant</span>
+        <span style="cursor:pointer;" onclick="toggleVani()">✕</span>
+      </div>
+      <div class="vani-popup-body">
+        Hi, I'm VANI. Enter Driving Licence Number and DOB, verify the OTP sent to the registered mobile number, and solve the Captcha to view DL details.
+      </div>
+    </div>
+
+    <div class="vani-widget" onclick="toggleVani()">
+      <div class="vani-bubble" id="vaniBubbleText">Happy to Assist</div>
+      <div class="vani-avatar">
+        <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+          <rect x="12" y="14" width="40" height="32" rx="14" fill="#ffffff" />
+          <rect x="17" y="21" width="30" height="14" rx="7" fill="#0f172a" />
+          <circle cx="25" cy="28" r="3.5" fill="#22d3ee" />
+          <circle cx="39" cy="28" r="3.5" fill="#22d3ee" />
+          <circle cx="25" cy="28" r="1.4" fill="#0f172a" />
+          <circle cx="39" cy="28" r="1.4" fill="#0f172a" />
+          <path d="M26 39 C29 42, 35 42, 38 39" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
+          <rect x="24" y="48" width="16" height="8" rx="4" fill="#e2e8f0" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN PANEL VIEW ==================== -->
+  <div id="adminWrapper">
+    <div id="loginScreen" class="login-card">
+      <h2>Admin Panel Login</h2>
+      <p>DL Records manage karne ke liye password enter karein</p>
+      <div class="field" style="margin-bottom: 14px;">
+        <input type="password" id="adminPassInput" placeholder="Enter Admin Password" />
+      </div>
+      <button class="btn btn-primary" style="width:100%; margin-bottom:10px;" onclick="doLogin()">Login</button>
+      <button class="btn btn-secondary" style="width:100%;" onclick="switchToPortal()">Back to Verification Portal</button>
+      <p id="loginErr" style="color:#dc2626; margin-top:10px; display:none;">Galat password hai!</p>
+    </div>
+
+    <div id="adminApp" style="display:none;">
+      <div class="topbar">
+        <h1>DL Verification Admin Panel</h1>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span id="modeBadge" class="mode-badge">Checking...</span>
+          <span id="otpModeBadge" class="mode-badge">OTP: Checking...</span>
+          <button class="btn btn-secondary btn-sm" onclick="switchToPortal()">Open Portal</button>
+          <button class="btn btn-danger btn-sm" onclick="logout()">Logout</button>
+        </div>
+      </div>
+
+      <div class="admin-container">
+        <div id="toast" class="status-toast"></div>
+
+        <div class="card">
+          <h2 id="formHeading">Add New Driving Licence Record</h2>
+
+          <div class="grid-2">
+            <div class="field">
+              <label>Driving Licence Number *</label>
+              <input type="text" id="fDl" placeholder="HR95 20170000572" />
+            </div>
+            <div class="field">
+              <label>Date of Birth (DD-MM-YYYY) *</label>
+              <input type="text" id="fDob" placeholder="08-02-1999" />
+            </div>
+            <div class="field">
+              <label>Registered Mobile Number (10 Digits for OTP) *</label>
+              <input type="tel" id="fMobile" maxlength="10" placeholder="9876543210" />
+            </div>
+            <div class="field">
+              <label>Holder Name *</label>
+              <input type="text" id="fName" placeholder="SANDEEP" />
+            </div>
+            <div class="field">
+              <label>Father's Name *</label>
+              <input type="text" id="fFather" placeholder="ASHOK KUMAR" />
+            </div>
+            <div class="field">
+              <label>Blood Group</label>
+              <input type="text" id="fBlood" placeholder="A+" />
+            </div>
+            <div class="field">
+              <label>Category</label>
+              <input type="text" id="fCategory" value="General" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label>Present Address Line 1</label>
+              <input type="text" id="fAddr1" placeholder="TA KANGPOKPI BAZAR MANIPUR" />
+            </div>
+            <div class="field">
+              <label>Address Line 2</label>
+              <input type="text" id="fAddr2" placeholder="PA VILL KULTANA 16 DISTRICT ROHTAK" />
+            </div>
+            <div class="field">
+              <label>Address Line 3 (State / Country)</label>
+              <input type="text" id="fAddr3" placeholder="HARYANA INDIA" />
+            </div>
+            <div class="field">
+              <label>PIN Code</label>
+              <input type="text" id="fPin" placeholder="124501" />
+            </div>
+          </div>
+
+          <div class="photo-box">
+            <img id="fPhotoPreview" class="photo-preview" alt="Preview" />
+            <div style="flex:1; min-width:200px;">
+              <label style="font-size:13px; font-weight:600; display:block; margin-bottom:6px;">
+                DL Holder Photo Upload (Auto-compressed)
+              </label>
+              <input type="file" id="fPhotoFile" accept="image/*" onchange="handlePhotoUpload(event)" />
+              <div style="font-size:12px; color:#64748b; margin-top:4px;">
+                Passport size photo select karein (JPG/PNG). Automatic optimize hoke save hogi.
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label>Last Endorsed State</label>
+              <input type="text" id="fState" placeholder="State- Manipur" />
+            </div>
+            <div class="field">
+              <label>Last Endorsed RTO</label>
+              <input type="text" id="fRto" placeholder="RTO - DTO, KANGPOKPI" />
+            </div>
+          </div>
+
+          <div style="margin: 14px 0;">
+            <label style="font-size:13.5px; font-weight:600; display:block; margin-bottom:8px; color:#0284c7;">
+              Class of Vehicles (COV)
+            </label>
+            <div id="covList"></div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="addCovRow()">+ Add Vehicle Class</button>
+          </div>
+
+          <div class="grid-2" style="margin-top: 14px;">
+            <div class="field">
+              <label>Non-Transport Validity (e.g. 25-09-2017 to 24-09-2037)</label>
+              <input type="text" id="fNtRange" placeholder="25-09-2017 to 24-09-2037" />
+            </div>
+            <div class="field">
+              <label>Non-Transport Status</label>
+              <select id="fNtActive">
+                <option value="true">Active (Green Tick)</option>
+                <option value="false">Expired (Red Cross)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Transport Validity (Optional - khali chhod sakte hain)</label>
+              <input type="text" id="fTrRange" placeholder="25-01-2027 to 24-01-2032" />
+            </div>
+            <div class="field">
+              <label>Transport Status</label>
+              <select id="fTrActive">
+                <option value="true">Active (Green Tick)</option>
+                <option value="false">Expired (Red Cross)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="btn-bar">
+            <button type="button" class="btn btn-primary" onclick="saveCurrentRecord()">Save Record</button>
+            <button type="button" class="btn btn-secondary" onclick="clearForm()">Clear / New</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Saved Driving Licence Records</h2>
+          <div class="field" style="margin-bottom: 14px;">
+            <input type="text" id="searchBox" placeholder="Search by DL Number, Name or Mobile..." oninput="renderList()" />
+          </div>
+          <div id="recordsList">Loading records...</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="qrModal" class="modal-bg" onclick="if(event.target===this) closeQrModal()">
+      <div class="modal-box">
+        <h3 id="qrTitle">DL Verification QR</h3>
+        <div id="qrCanvasWrap"></div>
+        <p id="qrUrlText"></p>
+        <div class="btn-bar" style="justify-content:center;">
+          <button class="btn btn-success btn-sm" onclick="downloadQr()">Download QR PNG</button>
+          <button class="btn btn-secondary btn-sm" onclick="closeQrModal()">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase App + Firestore + Auth SDKs + QRCode Library -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script>
+    /* ================================================================
+       CONFIGURATION (Admin Password, Firebase & SMS OTP Settings)
+    ================================================================ */
+    const ADMIN_PASSWORD = "admin123";
+
+    // OTP_PROVIDER options:
+    // "firebase" -> Real SMS via Firebase Phone Auth (GitHub Pages ke liye best)
+    // "2factor"  -> Real SMS via 2Factor.in API
+    // "demo"     -> Testing mode (screen par test OTP dikhega)
+    const OTP_PROVIDER = "demo";
+
+    // Agar OTP_PROVIDER = "2factor" rakhein to neeche apni API key daalein:
+    const TWOFACTOR_API_KEY = "YOUR_2FACTOR_API_KEY";
+    const TWOFACTOR_TEMPLATE_NAME = ""; // Optional: agar custom approved template ho (jaise "OTP1")
+
+    // Firebase Project Config (Firestore Database + Firebase Phone Auth dono ke liye)
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.appspot.com",
+      messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const STORAGE_KEY = "dl_portal_local_records_v2";
+
+    const DEFAULT_AVATAR =
+      "data:image/svg+xml;utf8," +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="118" height="140" viewBox="0 0 118 140">
+          <rect width="118" height="140" fill="#e5e7eb"/>
+          <circle cx="59" cy="48" r="24" fill="#9ca3af"/>
+          <path d="M20 132 C20 96, 98 96, 98 132 Z" fill="#9ca3af"/>
+        </svg>`
+      );
+
+    const SAMPLE_RECORDS = {
+      "HR9520170000572": {
+        dlDisplay: "HR95 20170000572",
+        dob: "08-02-1999",
+        mobile: "9876543210",
+        name: "SANDEEP",
+        fatherName: "ASHOK KUMAR",
+        bloodGroup: "A+",
+        category: "General",
+        address: [
+          "TA KANGPOKPI BAZAR MANIPUR",
+          "PA VILL KULTANA 16 DISTRICT ROHTAK",
+          "HARYANA INDIA",
+          "124501"
+        ],
+        photo: DEFAULT_AVATAR,
+        endorsedState: "State- Manipur",
+        endorsedRto: "RTO - DTO, KANGPOKPI",
+        cov: [
+          { abbr: "LMV", authority: "RLA SAMPLA", type: "car" },
+          { abbr: "TRANS", authority: "RLA SAMPLA", type: "truck" },
+          { abbr: "MCWG", authority: "RLA SAMPLA", type: "bike" }
+        ],
+        nonTransport: { range: "25-09-2017 to 24-09-2037", active: true },
+        transport: { range: "25-01-2027 to 24-01-2032", active: true },
+        updatedAt: Date.now()
+      }
+    };
+
+    function normalizeDL(val) {
+      return (val || "").replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
+    }
+
+    function cleanMobile(val) {
+      const digits = (val || "").replace(/\D/g, "");
+      return digits.length > 10 ? digits.slice(-10) : digits;
+    }
+
+    function maskMobile(mob) {
+      const m = cleanMobile(mob);
+      if (m.length !== 10) return "XXXXXXXXXX";
+      return "XXXXXX" + m.slice(-4);
+    }
+
+    function isFirebaseConfigured() {
+      return (
+        firebaseConfig.apiKey &&
+        firebaseConfig.apiKey !== "YOUR_API_KEY" &&
+        firebaseConfig.projectId &&
+        firebaseConfig.projectId !== "YOUR_PROJECT_ID"
+      );
+    }
+
+    let firestoreDb = null;
+    let firebaseAuth = null;
+
+    if (typeof firebase !== "undefined" && isFirebaseConfigured()) {
+      if (!firebase.apps.length) {
+        firebase.initializeApp(firebaseConfig);
+      }
+      firestoreDb = firebase.firestore();
+      firebaseAuth = firebase.auth();
+    }
+
+    function getLocalMap() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(SAMPLE_RECORDS));
+          return { ...SAMPLE_RECORDS };
+        }
+        return JSON.parse(raw);
+      } catch (e) {
+        return { ...SAMPLE_RECORDS };
+      }
+    }
+
+    function setLocalMap(map) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+    }
+
+    const DLDatabase = {
+      isCloud() {
+        return Boolean(firestoreDb);
+      },
+
+      async getRecord(dlInput) {
+        const key = normalizeDL(dlInput);
+        if (!key) return null;
+        if (firestoreDb) {
+          const doc = await firestoreDb.collection("dl_records").doc(key).get();
+          return doc.exists ? { id: doc.id, ...doc.data() } : null;
+        } else {
+          const map = getLocalMap();
+          return map[key] ? { id: key, ...map[key] } : null;
+        }
+      },
+
+      async getAllRecords() {
+        if (firestoreDb) {
+          const snap = await firestoreDb
+            .collection("dl_records")
+            .orderBy("updatedAt", "desc")
+            .get();
+          return snap.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+        } else {
+          const map = getLocalMap();
+          return Object.keys(map)
+            .map((id) => ({ id, ...map[id] }))
+            .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+        }
+      },
+
+      async saveRecord(record) {
+        const key = normalizeDL(record.dlDisplay);
+        if (!key) throw new Error("Valid DL Number zaroori hai.");
+        const payload = { ...record, dlKey: key, updatedAt: Date.now() };
+        if (firestoreDb) {
+          await firestoreDb.collection("dl_records").doc(key).set(payload);
+        } else {
+          const map = getLocalMap();
+          map[key] = payload;
+          setLocalMap(map);
+        }
+        return key;
+      },
+
+      async deleteRecord(dlKey) {
+        const key = normalizeDL(dlKey);
+        if (firestoreDb) {
+          await firestoreDb.collection("dl_records").doc(key).delete();
+        } else {
+          const map = getLocalMap();
+          delete map[key];
+          setLocalMap(map);
+        }
+      }
+    };
+
+    /* ================================================================
+       OTP SERVICE (Firebase Phone Auth / 2Factor.in / Demo Fallback)
+    ================================================================ */
+    let activeRecord = null;
+    let firebaseConfirmationResult = null;
+    let twoFactorSessionId = null;
+    let demoGeneratedOtp = null;
+    let resendInterval = null;
+
+    function getActiveOtpMode() {
+      if (OTP_PROVIDER === "firebase" && firebaseAuth) return "firebase";
+      if (OTP_PROVIDER === "2factor" && TWOFACTOR_API_KEY && TWOFACTOR_API_KEY !== "YOUR_2FACTOR_API_KEY") return "2factor";
+      return "demo";
+    }
+
+    function ensureFirebaseRecaptcha() {
+      if (!window.recaptchaVerifier) {
+        window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier("recaptcha-container", {
+          size: "invisible"
+        });
+      }
+      return window.recaptchaVerifier;
+    }
+
+    async function sendOtpToMobile(mobile10) {
+      const mode = getActiveOtpMode();
+      const phoneWithCode = "+91" + mobile10;
+      const demoBox = document.getElementById("demoOtpAlert");
+      demoBox.style.display = "none";
+
+      if (mode === "firebase") {
+        const appVerifier = ensureFirebaseRecaptcha();
+        firebaseConfirmationResult = await firebaseAuth.signInWithPhoneNumber(phoneWithCode, appVerifier);
+        return { mode };
+      }
+
+      if (mode === "2factor") {
+        const templatePart = TWOFACTOR_TEMPLATE_NAME ? `/${encodeURIComponent(TWOFACTOR_TEMPLATE_NAME)}` : "";
+        const url = `https://2factor.in/API/V1/${TWOFACTOR_API_KEY}/SMS/${phoneWithCode}/AUTOGEN${templatePart}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data.Status !== "Success") {
+          throw new Error(data.Details || "2Factor SMS bhejne mein error aaya.");
+        }
+        twoFactorSessionId = data.Details;
+        return { mode };
+      }
+
+      // Demo Mode (local testing without paid SMS)
+      demoGeneratedOtp = String(Math.floor(100000 + Math.random() * 900000));
+      demoBox.textContent = `Demo Mode Active — Simulated SMS OTP for ${maskMobile(mobile10)}: ${demoGeneratedOtp}`;
+      demoBox.style.display = "block";
+      return { mode: "demo" };
+    }
+
+    async function verifyEnteredOtp(enteredOtp) {
+      const mode = getActiveOtpMode();
+
+      if (mode === "firebase") {
+        if (!firebaseConfirmationResult) throw new Error("OTP session expire ho gaya. Dobara OTP bhejein.");
+        await firebaseConfirmationResult.confirm(enteredOtp);
+        return true;
+      }
+
+      if (mode === "2factor") {
+        if (!twoFactorSessionId) throw new Error("OTP session nahi mila. Dobara OTP bhejein.");
+        const url = `https://2factor.in/API/V1/${TWOFACTOR_API_KEY}/SMS/VERIFY/${twoFactorSessionId}/${encodeURIComponent(enteredOtp)}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data.Status !== "Success") {
+          throw new Error("Invalid OTP. Kripya sahi OTP enter karein.");
+        }
+        return true;
+      }
+
+      if (enteredOtp !== demoGeneratedOtp) {
+        throw new Error("Invalid OTP. Kripya sahi 6-digit OTP enter karein.");
+      }
+      return true;
+    }
+
+    function startResendTimer() {
+      const btn = document.getElementById("resendOtpBtn");
+      let secs = 30;
+      clearInterval(resendInterval);
+      btn.disabled = true;
+      btn.textContent = `Resend OTP (${secs}s)`;
+
+      resendInterval = setInterval(() => {
+        secs--;
+        if (secs <= 0) {
+          clearInterval(resendInterval);
+          btn.disabled = false;
+          btn.textContent = "Resend OTP";
+        } else {
+          btn.textContent = `Resend OTP (${secs}s)`;
+        }
+      }, 1000);
+    }
+
+    /* ================================================================
+       VIEW ROUTING (Portal vs Admin Panel)
+    ================================================================ */
+    function switchToAdmin() {
+      document.body.className = "admin-mode";
+      document.getElementById("portalWrapper").style.display = "none";
+      document.getElementById("adminWrapper").style.display = "block";
+      document.title = "DL Portal - Admin Panel";
+
+      if (sessionStorage.getItem("dl_admin_auth") === "1") {
+        openAdminUI();
+      } else {
+        document.getElementById("loginScreen").style.display = "block";
+        document.getElementById("adminApp").style.display = "none";
+      }
+    }
+
+    function switchToPortal() {
+      document.body.className = "portal-mode";
+      document.getElementById("adminWrapper").style.display = "none";
+      document.getElementById("portalWrapper").style.display = "block";
+      document.title = "Government of Haryana - Application for Services on Driving Licence";
+      if (window.location.hash === "#admin") {
+        history.replaceState(null, "", window.location.pathname);
+      }
+      generateCaptcha();
+    }
+
+    // Header par 3 baar jaldi click karne se Admin Panel khul jayega
+    let tapCount = 0;
+    let tapTimer = null;
+    document.getElementById("secretAdminTrigger").addEventListener("click", () => {
+      tapCount++;
+      clearTimeout(tapTimer);
+      if (tapCount >= 3) {
+        tapCount = 0;
+        switchToAdmin();
+      } else {
+        tapTimer = setTimeout(() => { tapCount = 0; }, 700);
+      }
+    });
+
+    /* ================================================================
+       PUBLIC PORTAL FLOW (Step 1 -> Step 2 OTP & Captcha -> Step 3 DL)
+    ================================================================ */
+    const vehicleIcons = {
+      car: `<svg class="veh-icon" viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg>`,
+      truck: `<svg class="veh-icon" viewBox="0 0 24 24"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>`,
+      bike: `<svg class="veh-icon" viewBox="0 0 24 24"><path d="M19.44 9.03L15.41 5H11v2h3.59l2 2H5c-2.8 0-5 2.2-5 5s2.2 5 5 5c2.46 0 4.45-1.69 4.9-4h1.65l2.77-2.77c-.21.54-.32 1.14-.32 1.77 0 2.8 2.2 5 5 5s5-2.2 5-5c0-2.65-1.97-4.77-4.56-4.97zM5 17c-1.66 0-3-1.34-3-3s1.34-3 3-3c1.3 0 2.4.84 2.82 2H5v2h2.82C7.4 16.16 6.3 17 5 17zm14 0c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3z"/></svg>`,
+      tractor: `<svg class="veh-icon" viewBox="0 0 24 24"><path d="M6 12a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zm0 6.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm13-2.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm0 4.2a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4zM14 5H7v2h1v4.2a5.5 5.5 0 0 1 3.4 4.8H15a4 4 0 0 1 6-2.8V11l-3-2V5h-2v3h-2V5z"/></svg>`
+    };
+
+    const checkSvg = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+    const crossSvg = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+
+    let currentCaptcha = "";
+
+    function generateCaptcha() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let code = "";
+      for (let i = 0; i < 6; i++) {
+        code += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      currentCaptcha = code;
+      document.getElementById("captchaText").textContent = code;
+      document.getElementById("captchaInput").value = "";
+    }
+
+    function showLoader(msg) {
+      const l = document.getElementById("loader");
+      l.textContent = msg;
+      l.style.display = "block";
+    }
+
+    function hideLoader() {
+      document.getElementById("loader").style.display = "none";
+    }
+
+    function showError(msg) {
+      const box = document.getElementById("errorBox");
+      box.textContent = msg;
+      box.style.display = "block";
+    }
+
+    function hideError() {
+      document.getElementById("errorBox").style.display = "none";
+    }
+
+    // STEP 1: Check DL & DOB, fetch linked mobile, and send OTP
+    async function initiateOtpStep() {
+      const dlRaw = document.getElementById("dlInput").value.trim();
+      const dobRaw = document.getElementById("dobInput").value.trim();
+
+      hideError();
+      if (!dlRaw || !dobRaw) {
+        showError("Please enter both Driving Licence Number and Date of Birth.");
+        return;
+      }
+
+      const sendBtn = document.getElementById("sendOtpBtn");
+      sendBtn.disabled = true;
+      showLoader("Verifying DL record & sending OTP to registered mobile...");
+
+      try {
+        const record = await DLDatabase.getRecord(dlRaw);
+        if (!record || (record.dob || "").trim() !== dobRaw) {
+          hideLoader();
+          sendBtn.disabled = false;
+          showError("No Driving Licence record found for the entered DL Number and Date of Birth.");
+          return;
+        }
+
+        const mob = cleanMobile(record.mobile);
+        if (mob.length !== 10) {
+          hideLoader();
+          sendBtn.disabled = false;
+          showError("Is Driving Licence ke saath valid 10-digit mobile number linked nahi hai.");
+          return;
+        }
+
+        await sendOtpToMobile(mob);
+
+        activeRecord = record;
+        hideLoader();
+        sendBtn.disabled = false;
+
+        // Lock preface fields & show Step 2 (OTP + Captcha)
+        document.getElementById("dlInput").value = record.dlDisplay || dlRaw;
+        document.getElementById("dlInput").readOnly = true;
+        document.getElementById("dobInput").readOnly = true;
+        document.getElementById("qrBanner").style.display = "none";
+        document.getElementById("step1Buttons").style.display = "none";
+
+        document.getElementById("otpSentBanner").textContent =
+          `OTP successfully sent to registered mobile number: ${maskMobile(mob)}`;
+        document.getElementById("otpInput").value = "";
+        generateCaptcha();
+        document.getElementById("step2VerifyBox").style.display = "block";
+        document.getElementById("otpInput").focus();
+        startResendTimer();
+      } catch (err) {
+        hideLoader();
+        sendBtn.disabled = false;
+        showError("OTP send error: " + err.message);
+      }
+    }
+
+    async function resendOtp() {
+      if (!activeRecord) return;
+      hideError();
+      showLoader("Resending OTP...");
+      try {
+        await sendOtpToMobile(cleanMobile(activeRecord.mobile));
+        hideLoader();
+        startResendTimer();
+      } catch (err) {
+        hideLoader();
+        showError("Resend OTP error: " + err.message);
+      }
+    }
+
+    // STEP 2: Verify OTP & Captcha -> Unlock DL Details
+    async function verifyOtpAndCaptcha() {
+      hideError();
+      const otpVal = document.getElementById("otpInput").value.trim();
+      const capVal = document.getElementById("captchaInput").value.trim().toUpperCase();
+
+      if (!otpVal || otpVal.length < 4) {
+        showError("Please enter the OTP sent to your registered mobile number.");
+        return;
+      }
+
+      if (capVal !== currentCaptcha) {
+        showError("Invalid Captcha. Please enter the exact captcha code.");
+        generateCaptcha();
+        return;
+      }
+
+      const verifyBtn = document.getElementById("finalVerifyBtn");
+      verifyBtn.disabled = true;
+      showLoader("Verifying OTP & loading Driving Licence details...");
+
+      try {
+        await verifyEnteredOtp(otpVal);
+        hideLoader();
+        verifyBtn.disabled = false;
+        clearInterval(resendInterval);
+
+        document.getElementById("step2VerifyBox").style.display = "none";
+        renderRecord(activeRecord);
+      } catch (err) {
+        hideLoader();
+        verifyBtn.disabled = false;
+        showError(err.message || "Invalid OTP. Please try again.");
+        generateCaptcha();
+      }
+    }
+
+    function renderRecord(rec) {
+      document.getElementById("dName").textContent = rec.name || "";
+      document.getElementById("dFather").textContent = rec.fatherName || "";
+      document.getElementById("dDob").textContent = rec.dob || "";
+      document.getElementById("dBlood").textContent = rec.bloodGroup || "N/A";
+      document.getElementById("dCategory").textContent = rec.category || "General";
+
+      const addr = rec.address || [];
+      document.getElementById("dAddr1").textContent = addr[0] || "";
+      document.getElementById("dAddr2").textContent = addr[1] || "";
+      document.getElementById("dAddr3").textContent = addr[2] || "";
+      document.getElementById("dPin").textContent = addr[3] || "";
+
+      document.getElementById("addrRow2").style.display = addr[1] ? "table-row" : "none";
+      document.getElementById("addrRow3").style.display = addr[2] ? "table-row" : "none";
+      document.getElementById("addrRow4").style.display = addr[3] ? "table-row" : "none";
+
+      document.getElementById("dPhoto").src = rec.photo || DEFAULT_AVATAR;
+
+      document.getElementById("dState").textContent = rec.endorsedState || "";
+      document.getElementById("dRto").textContent = rec.endorsedRto || "";
+
+      const covBody = document.getElementById("covTableBody");
+      covBody.innerHTML = "";
+      (rec.cov || []).forEach((item) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${item.abbr}</td>
+          <td>${item.authority}</td>
+          <td>${vehicleIcons[item.type] || vehicleIcons.car}</td>
+        `;
+        covBody.appendChild(tr);
+      });
+
+      const ntBlock = document.getElementById("ntBlock");
+      if (rec.nonTransport && rec.nonTransport.range) {
+        ntBlock.style.display = "block";
+        document.getElementById("dNtValidity").textContent = rec.nonTransport.range;
+        const ntBadge = document.getElementById("ntBadge");
+        ntBadge.className = rec.nonTransport.active ? "status-badge" : "status-badge expired";
+        ntBadge.innerHTML = rec.nonTransport.active ? checkSvg : crossSvg;
+      } else {
+        ntBlock.style.display = "none";
+      }
+
+      const trBlock = document.getElementById("trBlock");
+      if (rec.transport && rec.transport.range) {
+        trBlock.style.display = "block";
+        document.getElementById("dTrValidity").textContent = rec.transport.range;
+        const trBadge = document.getElementById("trBadge");
+        trBadge.className = rec.transport.active ? "status-badge" : "status-badge expired";
+        trBadge.innerHTML = rec.transport.active ? checkSvg : crossSvg;
+      } else {
+        trBlock.style.display = "none";
+      }
+
+      document.getElementById("confirmSelect").value = "";
+      document.getElementById("confirmMsg").style.display = "none";
+      document.getElementById("detailsSection").style.display = "block";
+    }
+
+    function resetForm() {
+      activeRecord = null;
+      firebaseConfirmationResult = null;
+      twoFactorSessionId = null;
+      demoGeneratedOtp = null;
+      clearInterval(resendInterval);
+
+      document.getElementById("dlInput").value = "";
+      document.getElementById("dobInput").value = "";
+      document.getElementById("dlInput").readOnly = false;
+      document.getElementById("dobInput").readOnly = false;
+      document.getElementById("qrBanner").style.display = "none";
+      document.getElementById("step1Buttons").style.display = "flex";
+      document.getElementById("step2VerifyBox").style.display = "none";
+      document.getElementById("detailsSection").style.display = "none";
+      hideError();
+      hideLoader();
+      generateCaptcha();
+    }
+
+    function handleConfirm() {
+      const val = document.getElementById("confirmSelect").value;
+      const msg = document.getElementById("confirmMsg");
+      if (val === "yes") {
+        msg.style.display = "block";
+        msg.style.color = "#15803d";
+        msg.textContent = "Driving Licence details confirmed successfully.";
+      } else if (val === "no") {
+        msg.style.display = "block";
+        msg.style.color = "#b91c1c";
+        msg.textContent = "Details not confirmed. Please re-verify your DL Number.";
+      } else {
+        msg.style.display = "none";
+      }
+    }
+
+    function toggleVani() {
+      const popup = document.getElementById("vaniPopup");
+      popup.style.display = popup.style.display === "block" ? "none" : "block";
+    }
+
+    let bubbleState = 0;
+    setInterval(() => {
+      bubbleState = 1 - bubbleState;
+      const el = document.getElementById("vaniBubbleText");
+      if (el) el.textContent = bubbleState === 0 ? "Happy to Assist" : "Hi, I'm VANI";
+    }, 3500);
+
+    ["dlInput", "dobInput"].forEach((id) => {
+      document.getElementById(id).addEventListener("keydown", (e) => {
+        if (e.key === "Enter") initiateOtpStep();
+      });
+    });
+
+    ["otpInput", "captchaInput"].forEach((id) => {
+      document.getElementById(id).addEventListener("keydown", (e) => {
+        if (e.key === "Enter") verifyOtpAndCaptcha();
+      });
+    });
+
+    /* ================================================================
+       ADMIN PANEL LOGIC
+    ================================================================ */
+    let allRecords = [];
+    let currentPhotoBase64 = DEFAULT_AVATAR;
+    let currentQrName = "DL_QR";
+
+    function showToast(msg, isError = false) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.className = "status-toast " + (isError ? "err" : "ok");
+      t.style.display = "block";
+      setTimeout(() => { t.style.display = "none"; }, 3500);
+    }
+
+    function doLogin() {
+      const val = document.getElementById("adminPassInput").value;
+      if (val === ADMIN_PASSWORD) {
+        sessionStorage.setItem("dl_admin_auth", "1");
+        document.getElementById("loginErr").style.display = "none";
+        openAdminUI();
+      } else {
+        document.getElementById("loginErr").style.display = "block";
+      }
+    }
+
+    function logout() {
+      sessionStorage.removeItem("dl_admin_auth");
+      document.getElementById("adminPassInput").value = "";
+      document.getElementById("loginScreen").style.display = "block";
+      document.getElementById("adminApp").style.display = "none";
+    }
+
+    function openAdminUI() {
+      document.getElementById("loginScreen").style.display = "none";
+      document.getElementById("adminApp").style.display = "block";
+
+      const badge = document.getElementById("modeBadge");
+      if (DLDatabase.isCloud()) {
+        badge.textContent = "DB: Firebase Live";
+        badge.className = "mode-badge cloud";
+      } else {
+        badge.textContent = "DB: Local Mode";
+        badge.className = "mode-badge local";
+      }
+
+      const otpBadge = document.getElementById("otpModeBadge");
+      const mode = getActiveOtpMode();
+      if (mode === "firebase") {
+        otpBadge.textContent = "OTP: Firebase SMS";
+        otpBadge.className = "mode-badge cloud";
+      } else if (mode === "2factor") {
+        otpBadge.textContent = "OTP: 2Factor SMS";
+        otpBadge.className = "mode-badge cloud";
+      } else {
+        otpBadge.textContent = "OTP: Demo Mode";
+        otpBadge.className = "mode-badge local";
+      }
+
+      clearForm();
+      loadRecords();
+    }
+
+    function handlePhotoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement("canvas");
+          const maxW = 240;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          currentPhotoBase64 = canvas.toDataURL("image/jpeg", 0.78);
+          document.getElementById("fPhotoPreview").src = currentPhotoBase64;
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function addCovRow(abbr = "", authority = "", type = "car") {
+      const wrap = document.getElementById("covList");
+      const div = document.createElement("div");
+      div.className = "cov-row";
+      div.innerHTML = `
+        <input type="text" class="cov-abbr" placeholder="COV (LMV/MCWG)" value="${abbr}" />
+        <input type="text" class="cov-auth" placeholder="Issue Date & Authority" value="${authority}" />
+        <select class="cov-type">
+          <option value="car" ${type === "car" ? "selected" : ""}>Car Icon</option>
+          <option value="truck" ${type === "truck" ? "selected" : ""}>Truck Icon</option>
+          <option value="bike" ${type === "bike" ? "selected" : ""}>Bike Icon</option>
+          <option value="tractor" ${type === "tractor" ? "selected" : ""}>Tractor Icon</option>
+        </select>
+        <button type="button" class="btn btn-danger btn-sm" onclick="this.parentElement.remove()">✕</button>
+      `;
+      wrap.appendChild(div);
+    }
+
+    function clearForm() {
+      document.getElementById("formHeading").textContent = "Add New Driving Licence Record";
+      ["fDl", "fDob", "fMobile", "fName", "fFather", "fBlood", "fAddr1", "fAddr2", "fAddr3", "fPin", "fState", "fRto", "fNtRange", "fTrRange"].forEach((id) => {
+        document.getElementById(id).value = "";
+      });
+      document.getElementById("fCategory").value = "General";
+      document.getElementById("fNtActive").value = "true";
+      document.getElementById("fTrActive").value = "true";
+      document.getElementById("fPhotoFile").value = "";
+      currentPhotoBase64 = DEFAULT_AVATAR;
+      document.getElementById("fPhotoPreview").src = DEFAULT_AVATAR;
+
+      document.getElementById("covList").innerHTML = "";
+      addCovRow("LMV", "RLA SAMPLA", "car");
+      addCovRow("MCWG", "RLA SAMPLA", "bike");
+    }
+
+    async function saveCurrentRecord() {
+      const dlDisplay = document.getElementById("fDl").value.trim().toUpperCase();
+      const dob = document.getElementById("fDob").value.trim();
+      const mobile = cleanMobile(document.getElementById("fMobile").value.trim());
+      const name = document.getElementById("fName").value.trim().toUpperCase();
+      const fatherName = document.getElementById("fFather").value.trim().toUpperCase();
+
+      if (!dlDisplay || !dob || !name) {
+        showToast("DL Number, DOB aur Name bharna zaroori hai.", true);
+        return;
+      }
+
+      if (mobile.length !== 10) {
+        showToast("Valid 10-digit Registered Mobile Number enter karein.", true);
+        return;
+      }
+
+      const cov = [];
+      document.querySelectorAll("#covList .cov-row").forEach((row) => {
+        const abbr = row.querySelector(".cov-abbr").value.trim().toUpperCase();
+        const authority = row.querySelector(".cov-auth").value.trim().toUpperCase();
+        const type = row.querySelector(".cov-type").value;
+        if (abbr) cov.push({ abbr, authority, type });
+      });
+
+      const ntRange = document.getElementById("fNtRange").value.trim();
+      const trRange = document.getElementById("fTrRange").value.trim();
+
+      const record = {
+        dlDisplay,
+        dob,
+        mobile,
+        name,
+        fatherName,
+        bloodGroup: document.getElementById("fBlood").value.trim().toUpperCase() || "N/A",
+        category: document.getElementById("fCategory").value.trim() || "General",
+        address: [
+          document.getElementById("fAddr1").value.trim().toUpperCase(),
+          document.getElementById("fAddr2").value.trim().toUpperCase(),
+          document.getElementById("fAddr3").value.trim().toUpperCase(),
+          document.getElementById("fPin").value.trim()
+        ],
+        photo: currentPhotoBase64,
+        endorsedState: document.getElementById("fState").value.trim(),
+        endorsedRto: document.getElementById("fRto").value.trim(),
+        cov,
+        nonTransport: ntRange
+          ? { range: ntRange, active: document.getElementById("fNtActive").value === "true" }
+          : null,
+        transport: trRange
+          ? { range: trRange, active: document.getElementById("fTrActive").value === "true" }
+          : null
+      };
+
+      try {
+        await DLDatabase.saveRecord(record);
+        showToast("Record successfully save ho gaya: " + dlDisplay);
+        clearForm();
+        await loadRecords();
+      } catch (err) {
+        showToast("Save error: " + err.message, true);
+      }
+    }
+
+    async function loadRecords() {
+      const container = document.getElementById("recordsList");
+      container.innerHTML = "Loading...";
+      try {
+        allRecords = await DLDatabase.getAllRecords();
+        renderList();
+      } catch (err) {
+        container.innerHTML = `<p style="color:#dc2626;">Error loading records: ${err.message}</p>`;
+      }
+    }
+
+    function getVerifyUrl(rec) {
+      const base = window.location.href.split("?")[0].split("#")[0];
+      return `${base}?dl=${encodeURIComponent(rec.dlDisplay)}&dob=${encodeURIComponent(rec.dob)}`;
+    }
+
+    function renderList() {
+      const q = document.getElementById("searchBox").value.trim().toUpperCase();
+      const container = document.getElementById("recordsList");
+
+      const filtered = allRecords.filter(
+        (r) =>
+          (r.dlDisplay || "").toUpperCase().includes(q) ||
+          (r.name || "").toUpperCase().includes(q) ||
+          (r.mobile || "").includes(q)
+      );
+
+      if (!filtered.length) {
+        container.innerHTML = `<p style="color:#64748b; font-size:14px;">Koi record nahi mila.</p>`;
+        return;
+      }
+
+      container.innerHTML = "";
+      filtered.forEach((rec) => {
+        const div = document.createElement("div");
+        div.className = "record-item";
+        div.innerHTML = `
+          <div class="record-left">
+            <img class="record-thumb" src="${rec.photo || DEFAULT_AVATAR}" alt="" />
+            <div class="record-meta">
+              <h4>${rec.name} (${rec.dlDisplay})</h4>
+              <p>DOB: ${rec.dob} | Mobile: ${rec.mobile || "Not Set"}</p>
+            </div>
+          </div>
+          <div class="record-actions">
+            <button class="btn btn-primary btn-sm" onclick="editRecord('${rec.id}')">Edit</button>
+            <button class="btn btn-success btn-sm" onclick="openQrModal('${rec.id}')">QR Code</button>
+            <button class="btn btn-secondary btn-sm" onclick="copyLink('${rec.id}')">Copy Link</button>
+            <a class="btn btn-secondary btn-sm" style="text-decoration:none;" target="_blank" href="${getVerifyUrl(rec)}">View</a>
+            <button class="btn btn-danger btn-sm" onclick="removeRecord('${rec.id}')">Delete</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function editRecord(id) {
+      const rec = allRecords.find((r) => r.id === id);
+      if (!rec) return;
+
+      document.getElementById("formHeading").textContent = "Edit Record: " + rec.dlDisplay;
+      document.getElementById("fDl").value = rec.dlDisplay || "";
+      document.getElementById("fDob").value = rec.dob || "";
+      document.getElementById("fMobile").value = rec.mobile || "";
+      document.getElementById("fName").value = rec.name || "";
+      document.getElementById("fFather").value = rec.fatherName || "";
+      document.getElementById("fBlood").value = rec.bloodGroup || "";
+      document.getElementById("fCategory").value = rec.category || "General";
+
+      const addr = rec.address || [];
+      document.getElementById("fAddr1").value = addr[0] || "";
+      document.getElementById("fAddr2").value = addr[1] || "";
+      document.getElementById("fAddr3").value = addr[2] || "";
+      document.getElementById("fPin").value = addr[3] || "";
+
+      currentPhotoBase64 = rec.photo || DEFAULT_AVATAR;
+      document.getElementById("fPhotoPreview").src = currentPhotoBase64;
+
+      document.getElementById("fState").value = rec.endorsedState || "";
+      document.getElementById("fRto").value = rec.endorsedRto || "";
+
+      document.getElementById("covList").innerHTML = "";
+      (rec.cov || []).forEach((c) => addCovRow(c.abbr, c.authority, c.type));
+
+      document.getElementById("fNtRange").value = rec.nonTransport ? rec.nonTransport.range : "";
+      document.getElementById("fNtActive").value = rec.nonTransport && !rec.nonTransport.active ? "false" : "true";
+      document.getElementById("fTrRange").value = rec.transport ? rec.transport.range : "";
+      document.getElementById("fTrActive").value = rec.transport && !rec.transport.active ? "false" : "true";
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function removeRecord(id) {
+      if (!confirm("Kya aap is DL record ko delete karna chahte hain?")) return;
+      try {
+        await DLDatabase.deleteRecord(id);
+        showToast("Record delete ho gaya.");
+        await loadRecords();
+      } catch (err) {
+        showToast("Delete error: " + err.message, true);
+      }
+    }
+
+    function copyLink(id) {
+      const rec = allRecords.find((r) => r.id === id);
+      if (!rec) return;
+      const url = getVerifyUrl(rec);
+      navigator.clipboard.writeText(url).then(() => {
+        showToast("Verification link copy ho gaya!");
+      });
+    }
+
+    function openQrModal(id) {
+      const rec = allRecords.find((r) => r.id === id);
+      if (!rec) return;
+      const url = getVerifyUrl(rec);
+      currentQrName = normalizeDL(rec.dlDisplay) + "_QR";
+
+      document.getElementById("qrTitle").textContent = rec.dlDisplay;
+      document.getElementById("qrUrlText").textContent = url;
+
+      const wrap = document.getElementById("qrCanvasWrap");
+      wrap.innerHTML = "";
+      new QRCode(wrap, {
+        text: url,
+        width: 200,
+        height: 200,
+        correctLevel: QRCode.CorrectLevel.M
+      });
+
+      document.getElementById("qrModal").style.display = "flex";
+    }
+
+    function closeQrModal() {
+      document.getElementById("qrModal").style.display = "none";
+    }
+
+    function downloadQr() {
+      const canvas = document.querySelector("#qrCanvasWrap canvas");
+      if (!canvas) return;
+      const a = document.createElement("a");
+      a.href = canvas.toDataURL("image/png");
+      a.download = currentQrName + ".png";
+      a.click();
+    }
+
+    document.getElementById("adminPassInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") doLogin();
+    });
+
+    /* ================================================================
+       APP INITIALIZATION
+    ================================================================ */
+    window.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+
+      if (params.get("admin") === "1" || window.location.hash === "#admin") {
+        switchToAdmin();
+        return;
+      }
+
+      generateCaptcha();
+
+      // QR scan par seedha DL details nahi khulengi — pehle DL No & DOB ka preface aayega
+      const urlDl = params.get("dl");
+      const urlDob = params.get("dob");
+      if (urlDl || urlDob) {
+        if (urlDl) document.getElementById("dlInput").value = urlDl;
+        if (urlDob) document.getElementById("dobInput").value = urlDob;
+        document.getElementById("qrBanner").style.display = "block";
+      }
+    });
+  </script>
+</body>
+</html>
